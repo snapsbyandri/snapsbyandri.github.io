@@ -1,0 +1,77 @@
+---
+import type { Act } from '../data/gallery';
+import type { Locale } from '../i18n/locales';
+import type { Strings } from '../i18n/strings';
+import Gallery from './Gallery.astro';
+
+interface Props {
+  act: Act;
+  locale: Locale;
+  t: Strings;
+}
+
+const { act, locale, t } = Astro.props;
+const numerals = { before: 'I.', now: 'II.', after: 'III.' };
+---
+
+<section id={act.htmlId} class="container" data-act>
+  <div class="heading">
+    <h2><span class="numeral">{numerals[act.id]}</span> {t[`${act.id}_title`]}</h2>
+    <p>{t[`${act.id}_caption`]}</p>
+  </div>
+  <Gallery rows={act.desktopRows} layout="desktop" locale={locale} />
+  <Gallery rows={act.mobileRows} layout="mobile" locale={locale} />
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 72px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  @media (min-width: 700px) {
+    section {
+      gap: 40px;
+      padding-top: 110px;
+    }
+
+    #enne {
+      padding-top: 120px;
+    }
+
+    .heading {
+      flex-flow: row wrap;
+      gap: 8px 48px;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 24px;
+    }
+
+    h2 {
+      font-size: clamp(56px, 7vw, 104px);
+    }
+
+    p {
+      max-width: 380px;
+    }
+  }
+</style>

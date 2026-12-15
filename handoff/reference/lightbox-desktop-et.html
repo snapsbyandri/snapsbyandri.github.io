@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>Lightbox, desktop</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#050403} img{display:block}</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; background: #050403; color: #F2E9DF; font-family: 'Roboto Mono', monospace; font-size: 13px; overflow: hidden">
+<div style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 40px; display: flex; justify-content: space-between; align-items: center">
+<span style="color: #8A807A"><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #E0442E">III.</span> Pärast</span>
+<span>01 <span style="color: #8A807A">/ 11</span></span>
+<span style="display: flex; align-items: center; gap: 12px">sulge <span style="width: 52px; height: 52px; border: 1px solid #3A322E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #F2E9DF; font-size: 22px; background: rgba(10,8,7,0.6)">×</span></span>
+</div>
+<img src="../images/p01.jpg" alt="Võitleja puuri peal pärast võitu" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 1160px; max-height: 720px; width: auto; height: 720px">
+<span style="position: absolute; left: 40px; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 1px solid #3A322E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #F2E9DF; font-size: 22px; background: rgba(10,8,7,0.6)">‹</span>
+<span style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 1px solid #3A322E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #F2E9DF; font-size: 22px; background: rgba(10,8,7,0.6)">›</span>
+<div style="position: absolute; bottom: 22px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px"><span style="width: 22px; height: 3px; background: #F2E9DF"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span><span style="width: 8px; height: 3px; background: #3A322E"></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

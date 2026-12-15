@@ -1,0 +1,46 @@
+---
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="container">
+  <span>© 2026 Andri Jasinski</span>
+  <a href="https://portfolio.andrijasinski.eu">{t.portfolio}</a>
+  <span>andrijasinski.eu</span>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 18px 24px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 11px;
+  }
+
+  a {
+    flex-basis: 100%;
+    order: -1;
+    color: inherit;
+  }
+
+  @media (min-width: 700px) {
+    footer {
+      padding-block: 24px;
+      font-size: 12px;
+    }
+
+    a {
+      flex-basis: auto;
+      order: 0;
+    }
+  }
+</style>
