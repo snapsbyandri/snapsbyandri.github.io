@@ -1,0 +1,294 @@
+---
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<dialog id="lightbox" aria-modal="true" aria-labelledby="lightbox-title">
+  <button type="button" class="close" aria-label={t.lightbox_close}>
+    <span class="word">{t.lightbox_close}</span>
+    <span class="circle" aria-hidden="true">×</span>
+  </button>
+  <p class="title" id="lightbox-title"></p>
+  <p class="counter" aria-live="polite">
+    <span class="position"></span> <span class="total"></span>
+  </p>
+  <div class="stage"></div>
+  <button type="button" class="arrow previous" aria-label={t.lightbox_previous}>
+    <span class="circle" aria-hidden="true">‹</span>
+  </button>
+  <button type="button" class="arrow next" aria-label={t.lightbox_next}>
+    <span class="circle" aria-hidden="true">›</span>
+  </button>
+  <p class="hint" aria-hidden="true">← {t.lightbox_swipe} →</p>
+  <div class="marks" aria-hidden="true"></div>
+</dialog>
+
+<script>
+  const SWIPE_DISTANCE = 50;
+
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const part = (selector: string) => dialog.querySelector<HTMLElement>(selector)!;
+  const twoDigits = (value: number) => String(value).padStart(2, '0');
+
+  let photos: HTMLElement[] = [];
+  let index = 0;
+  let opener: HTMLElement;
+
+  function show(next: number) {
+    index = (next + photos.length) % photos.length;
+
+    const picture = photos[index].querySelector('picture')!.cloneNode(true) as HTMLPictureElement;
+    const img = picture.querySelector('img')!;
+    const ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+    for (const element of picture.querySelectorAll('source, img')) {
+      element.setAttribute('sizes', `min(100vw, ${Math.ceil(ratio * 100)}vh)`);
+    }
+    img.style.setProperty('--ratio', String(ratio));
+    img.loading = 'eager';
+
+    part('.stage').replaceChildren(picture);
+    part('.position').textContent = twoDigits(index + 1);
+    part('.total').textContent = `/ ${twoDigits(photos.length)}`;
+    [...part('.marks').children].forEach((mark, i) => mark.classList.toggle('current', i === index));
+  }
+
+  function open(photo: HTMLElement) {
+    const act = photo.closest('[data-act]')!;
+    opener = photo;
+    photos = [...act.querySelectorAll<HTMLElement>('.desktop [data-index]')];
+    part('.title').replaceChildren(...act.querySelector('h2')!.cloneNode(true).childNodes);
+    part('.marks').replaceChildren(...photos.map(() => document.createElement('span')));
+    show(Number(photo.dataset.index));
+    dialog.showModal();
+  }
+
+  for (const photo of document.querySelectorAll<HTMLElement>('[data-index]')) {
+    photo.addEventListener('click', () => open(photo));
+  }
+
+  part('.close').addEventListener('click', () => dialog.close());
+  part('.previous').addEventListener('click', () => show(index - 1));
+  part('.next').addEventListener('click', () => show(index + 1));
+  dialog.addEventListener('close', () => opener.focus());
+  dialog.addEventListener('keydown', ({ key }) => {
+    if (key === 'ArrowLeft') show(index - 1);
+    if (key === 'ArrowRight') show(index + 1);
+  });
+
+  let start: Touch | undefined;
+
+  dialog.addEventListener(
+    'touchstart',
+    ({ touches }) => {
+      const zoomed = (window.visualViewport?.scale ?? 1) > 1;
+      start = touches.length === 1 && !zoomed ? touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  dialog.addEventListener('touchend', ({ changedTouches }) => {
+    if (!start) return;
+    const x = changedTouches[0].clientX - start.clientX;
+    const y = changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(x) > Math.abs(y)) {
+      if (Math.abs(x) > SWIPE_DISTANCE) show(index + (x < 0 ? 1 : -1));
+    } else if (y > SWIPE_DISTANCE) {
+      dialog.close();
+    }
+  });
+</script>
+
+<style>
+  :global(html:has(#lightbox[open])) {
+    overflow: hidden;
+  }
+
+  dialog {
+    --edge: 20px;
+    --space-x: 0px;
+    --space-y: 96px;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #050403;
+    color: var(--text);
+    font-size: 12px;
+    line-height: normal;
+    touch-action: pinch-zoom;
+  }
+
+  dialog::backdrop {
+    background: #050403;
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .stage :global(img) {
+    width: min(
+      100vw - 2 * var(--space-x),
+      (100dvh - 2 * var(--space-y)) * var(--ratio)
+    );
+    height: auto;
+  }
+
+  button {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .circle {
+    box-sizing: content-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #3a322e;
+    border-radius: 50%;
+    font-size: 20px;
+  }
+
+  .close {
+    top: 18px;
+    right: var(--edge);
+  }
+
+  .word,
+  .arrow,
+  .marks {
+    display: none;
+  }
+
+  .counter {
+    position: absolute;
+    top: 41px;
+    left: var(--edge);
+    translate: 0 -50%;
+  }
+
+  .total,
+  .title,
+  .hint {
+    color: var(--dim);
+  }
+
+  .title {
+    position: absolute;
+    bottom: 55px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .title :global(.numeral) {
+    font-size: 20px;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 28px;
+    width: 100%;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    dialog {
+      --edge: 40px;
+      --space-x: 140px;
+      --space-y: min(90px, 20dvh);
+      font-size: 13px;
+    }
+
+    .circle {
+      width: 52px;
+      height: 52px;
+      background: rgb(10 8 7 / 0.6);
+      font-size: 22px;
+    }
+
+    .close {
+      top: 24px;
+    }
+
+    .word {
+      display: inline;
+    }
+
+    .arrow {
+      display: flex;
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    .previous {
+      left: var(--edge);
+    }
+
+    .next {
+      right: var(--edge);
+    }
+
+    .title {
+      inset: 51px auto auto var(--edge);
+      width: auto;
+      translate: 0 -50%;
+    }
+
+    .title :global(.numeral) {
+      font-size: 22px;
+    }
+
+    .counter {
+      top: 51px;
+      left: 50%;
+      translate: -50% -50%;
+    }
+
+    .hint {
+      display: none;
+    }
+
+    .marks {
+      position: absolute;
+      bottom: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .marks :global(span) {
+      width: 8px;
+      height: 3px;
+      background: #3a322e;
+    }
+
+    .marks :global(.current) {
+      width: 22px;
+      background: var(--text);
+    }
+  }
+</style>

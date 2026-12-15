@@ -1,0 +1,99 @@
+---
+import { Picture } from 'astro:assets';
+import type { Photo } from '../data/gallery';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  rows: Photo[][];
+  layout: 'desktop' | 'mobile';
+  locale: Locale;
+}
+
+const { rows, layout, locale } = Astro.props;
+
+const contentWidth = 1360;
+
+function sizesFor(photo: Photo, row: Photo[]) {
+  const share = photo.aspect / row.reduce((sum, { aspect }) => sum + aspect, 0);
+  const fluid = `${Math.ceil(share * 100)}vw`;
+  return layout === 'desktop'
+    ? `(min-width: 1440px) ${Math.ceil(share * contentWidth)}px, ${fluid}`
+    : fluid;
+}
+
+function widthsFor({ image }: Photo) {
+  return [...new Set([800, 1400, 2000].map((width) => Math.min(width, image.width)))];
+}
+---
+
+<div class:list={['gallery', layout]}>
+  {
+    rows.map((row) => (
+      <div class="row">
+        {row.map((photo) => (
+          <button
+            type="button"
+            class="photo"
+            style={`flex: ${photo.aspect} 1 0`}
+            data-index={photo.index}
+            aria-haspopup="dialog"
+          >
+            <Picture
+              src={photo.image}
+              alt={photo.alt[locale]}
+              formats={['webp']}
+              fallbackFormat="jpeg"
+              widths={widthsFor(photo)}
+              sizes={sizesFor(photo, row)}
+              loading="lazy"
+            />
+          </button>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    --gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .row {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-start;
+  }
+
+  .photo {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    .desktop {
+      --gap: 14px;
+      display: flex;
+    }
+
+    .mobile {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="kontakt" class="container">
+  <h2 set:html={t.contact_title_html} />
+  <div>
+    <p class="offer">{t.contact_offer}</p>
+    <p class="credits">{t.contact_credits}</p>
+    <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
+    <span class="instagram">
+      instagram{' '}
+      <a href="https://instagram.com/andrijasinski" target="_blank" rel="noopener">@andrijasinski</a>
+    </span>
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: 96px 72px;
+  }
+
+  h2 {
+    font-size: min(76px, 21vw);
+    line-height: 0.9;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .offer,
+  .instagram {
+    color: var(--muted);
+  }
+
+  .credits {
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .email {
+    font-size: 17px;
+  }
+
+  .instagram {
+    font-size: 12px;
+  }
+
+  @media (min-width: 700px) {
+    section {
+      flex-flow: row wrap;
+      gap: 48px 80px;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-block: 150px 120px;
+    }
+
+    h2 {
+      flex: 1 1 560px;
+      font-size: clamp(64px, 9vw, 150px);
+    }
+
+    div {
+      flex: 0 1 380px;
+      gap: 14px;
+    }
+
+    .credits {
+      font-size: 12px;
+    }
+
+    .email {
+      font-size: 20px;
+    }
+
+    .instagram {
+      font-size: 13px;
+    }
+  }
+</style>
