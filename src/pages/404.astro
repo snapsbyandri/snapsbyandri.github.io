@@ -1,0 +1,46 @@
+---
+import { Font } from 'astro:assets';
+import { portfolioUrl } from '../data/portfolio';
+import { getStrings } from '../i18n/strings';
+import '../styles/global.css';
+
+const t = getStrings('en');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ portfolioUrl }}>
+      // The old portfolio lived on this domain, and GitHub Pages can't send 301s.
+      location.replace(portfolioUrl + location.pathname + location.search + location.hash);
+    </script>
+    <title>404</title>
+    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>404</h1>
+      <a href="/">snaps by andri</a>
+      <a href={portfolioUrl}>{t.portfolio}</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-block: 96px;
+  }
+
+  h1 {
+    font-size: 76px;
+    line-height: 0.9;
+  }
+</style>

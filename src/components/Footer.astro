@@ -1,4 +1,5 @@
 ---
+import { portfolioUrl } from '../data/portfolio';
 import type { Strings } from '../i18n/strings';
 
 interface Props {
@@ -10,7 +11,7 @@ const { t } = Astro.props;
 
 <footer class="container">
   <span>© 2026 Andri Jasinski</span>
-  <a href="https://portfolio.andrijasinski.eu">{t.portfolio}</a>
+  <a href={portfolioUrl}>{t.portfolio}</a>
   <span>andrijasinski.eu</span>
 </footer>
 

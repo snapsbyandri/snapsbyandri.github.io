@@ -4,7 +4,7 @@ import { defaultLocale, locales } from './src/i18n/locales';
 const subsets: [string, ...string[]] = ['latin', 'latin-ext', 'cyrillic'];
 
 export default defineConfig({
-  site: 'https://snapsbyandri.github.io',
+  site: 'https://andrijasinski.eu',
   i18n: {
     defaultLocale,
     locales: [...locales],

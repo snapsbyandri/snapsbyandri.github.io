@@ -27,4 +27,6 @@ Before the first `npm test`, run `npx playwright install chromium`.
 
 ## Deploy
 
-A push to `main` tests, builds and publishes the site to https://snapsbyandri.github.io. The repository owner has to enable this once: Settings → Pages → Source → GitHub Actions.
+A push to `main` tests, builds and publishes the site to https://andrijasinski.eu. The repository owner has to enable this once: Settings → Pages → Source → GitHub Actions.
+
+The old portfolio used to live on this domain. `src/pages/404.astro` sends every unknown address to the same path on https://portfolio.andrijasinski.eu, so old links keep working.

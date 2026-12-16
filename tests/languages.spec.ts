@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { pages } from './pages';
 
-const site = 'https://snapsbyandri.github.io';
+const site = 'https://andrijasinski.eu';
 
 for (const { locale, path, title, t } of pages) {
   test.describe(path, () => {
