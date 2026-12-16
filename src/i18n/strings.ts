@@ -43,7 +43,7 @@ const additions = {
     portfolio: 'full portfolio',
   },
   ru: {
-    page_title: 'Андри Ясински, спортивный фотограф',
+    page_title: 'Andri Jasinski, спортивный фотограф',
     nav_label: 'Главное меню',
     languages_label: 'Язык',
     lightbox_previous: 'предыдущее фото',

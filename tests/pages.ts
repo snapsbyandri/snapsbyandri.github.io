@@ -24,5 +24,5 @@ export const gallery = readYaml('handoff/data/gallery.yaml') as Gallery;
 export const pages = [
   { locale: 'et', path: '/', title: 'Andri Jasinski, spordifotograaf', t: strings('et') },
   { locale: 'en', path: '/en/', title: 'Andri Jasinski, sports photographer', t: strings('en') },
-  { locale: 'ru', path: '/ru/', title: 'Андри Ясински, спортивный фотограф', t: strings('ru') },
+  { locale: 'ru', path: '/ru/', title: 'Andri Jasinski, спортивный фотограф', t: strings('ru') },
 ] as const;

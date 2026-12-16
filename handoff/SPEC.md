@@ -56,7 +56,7 @@ A handoff from the design phase. The design is final. Build it as a new, separat
 
 ## SEO and sharing
 
-- Title per language: "Andri Jasinski, spordifotograaf" / "Andri Jasinski, sports photographer" / "Андри Ясински, спортивный фотограф". Confirm the Russian spelling of the name with Andri before publishing.
+- Title per language: "Andri Jasinski, spordifotograaf" / "Andri Jasinski, sports photographer" / "Andri Jasinski, спортивный фотограф". The name stays in Latin script in every language.
 - Meta description: use the hero text of that language.
 - Open Graph image: `p10.jpg` cropped to 1200 × 630.
 
