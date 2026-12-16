@@ -22,6 +22,14 @@ for (const { locale, path, title, t } of pages) {
       await expect(photo).toHaveAttribute('fetchpriority', 'high');
     });
 
+    test('keeps the hero photo the same size on wide screens', async ({ page }) => {
+      const photo = page.locator('.hero img');
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const { width, height } = (await photo.boundingBox())!;
+      await page.setViewportSize({ width: 2560, height: 1440 });
+      expect(await photo.boundingBox()).toMatchObject({ width, height });
+    });
+
     test('serves both fonts from the site, covering the page script', async ({ page, baseURL }) => {
       const sample = t.intro;
       const loaded = await page.evaluate(async (text) => {

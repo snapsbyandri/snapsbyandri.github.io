@@ -22,7 +22,7 @@ const { locale, t } = Astro.props;
       formats={['webp']}
       fallbackFormat="jpeg"
       widths={[800, 1400]}
-      sizes="(min-width: 700px) max(52vw, 675px), max(100vw, 420px)"
+      sizes="(min-width: 700px) clamp(675px, 52vw, 749px), max(100vw, 420px)"
       loading="eager"
       fetchpriority="high"
     />
@@ -99,10 +99,13 @@ const { locale, t } = Astro.props;
       position: absolute;
       inset: 0;
       height: auto;
+      max-width: 1440px;
+      margin-inline: auto;
     }
 
     .photo::after {
       background:
+        linear-gradient(270deg, rgb(10 8 7 / 1) 0, rgb(10 8 7 / 0) clamp(0px, (100vw - 1440px) / 2, 200px)),
         linear-gradient(90deg, rgb(10 8 7 / 1) 48%, rgb(10 8 7 / 0) 62%),
         linear-gradient(0deg, rgb(10 8 7 / 0.8) 0%, rgb(10 8 7 / 0) 35%);
     }
