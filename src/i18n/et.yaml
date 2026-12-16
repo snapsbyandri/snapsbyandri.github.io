@@ -1,15 +1,15 @@
-nav_before: enne
-nav_now: nüüd
-nav_after: pärast
+nav_before: ootus
+nav_now: võitlus
+nav_after: järelkaja
 nav_contact: kontakt
 label: spordifotograaf
 hero_text: 'Pildistan igasugust sporti: ringis, väljakul ja rajal. Seisan lähemal, kui piir lubab.'
 intro: Hea spordifoto on ebaviisakas. Higi, veri ja pisarad. Kõik jõuavad kaadrisse.
-before_title: Enne
+before_title: Ootus
 before_caption: Enne starti on kõik võitjad.
-now_title: Nüüd
+now_title: Võitlus
 now_caption: Midagi pole lavastatud.
-after_title: Pärast
+after_title: Järelkaja
 after_caption: Mina lahkun viimasena.
 contact_title_html: 'Kirjuta <span style="font-style: italic">mulle.</span>'
 contact_offer: Üks õhtu või terve hooaeg. Saada kuupäev ja koht, hinna saadan vastu.

@@ -4,7 +4,7 @@ import en from './en.yaml?raw';
 import et from './et.yaml?raw';
 import ru from './ru.yaml?raw';
 
-type HandoffKey =
+type CopyKey =
   | 'nav_before'
   | 'nav_now'
   | 'nav_after'
@@ -24,7 +24,7 @@ type HandoffKey =
   | 'lightbox_close'
   | 'lightbox_swipe';
 
-// The YAML files are approved copy, kept identical to handoff/i18n. Strings they lack go here.
+// The YAML files hold the page copy. Labels, search texts and other service strings go here.
 const additions = {
   et: {
     preview_title: 'Andri Jasinski, spordifotograaf',
@@ -61,10 +61,10 @@ const additions = {
   },
 };
 
-const handoff = { et, en, ru };
+const copy = { et, en, ru };
 
-export type Strings = Record<HandoffKey, string> & (typeof additions)[Locale];
+export type Strings = Record<CopyKey, string> & (typeof additions)[Locale];
 
 export function getStrings(locale: Locale): Strings {
-  return { ...(load(handoff[locale]) as Record<HandoffKey, string>), ...additions[locale] };
+  return { ...(load(copy[locale]) as Record<CopyKey, string>), ...additions[locale] };
 }

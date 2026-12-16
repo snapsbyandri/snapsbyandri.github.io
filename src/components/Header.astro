@@ -12,7 +12,6 @@ const { locale, t } = Astro.props;
 ---
 
 <header class="container">
-  <span class="brand">snaps by andri</span>
   <nav class="sections" aria-label={t.nav_label}>
     <a href="#enne">{t.nav_before}</a>
     <a href="#ajal">{t.nav_now}</a>
@@ -46,18 +45,15 @@ const { locale, t } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
+    justify-content: space-between;
     gap: 4px 12px;
     padding-block: 18px;
     font-size: 12px;
   }
 
-  .brand {
-    margin-right: auto;
-  }
-
   nav {
     display: flex;
-    gap: 14px;
+    gap: 12px;
   }
 
   nav a {
@@ -65,8 +61,6 @@ const { locale, t } = Astro.props;
   }
 
   .languages {
-    flex-basis: 100%;
-    justify-content: flex-end;
     gap: 6px;
   }
 
@@ -80,17 +74,12 @@ const { locale, t } = Astro.props;
 
   @media (min-width: 700px) {
     header {
-      column-gap: 16px;
       padding-block: 28px;
       font-size: 13px;
     }
 
     .sections {
       gap: 24px;
-    }
-
-    .languages {
-      margin-top: 16px;
     }
 
     .contact {

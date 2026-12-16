@@ -55,7 +55,7 @@ test('works from the keyboard, keeps focus inside and returns it', async ({ page
   await thumbnail.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toHaveAccessibleName('II. Nüüd');
+  await expect(dialog).toHaveAccessibleName('II. Võitlus');
   await expect(dialog).toHaveAttribute('aria-modal', 'true');
 
   for (let i = 0; i < 8; i++) {

@@ -19,11 +19,10 @@ Before the first `npm test`, run `npx playwright install chromium`.
 
 ## Content
 
-- `src/i18n/*.yaml`: approved copy. The files must stay identical to `handoff/i18n/`, and a test checks this.
-- `src/i18n/strings.ts`: strings the approved files lack, such as search titles and descriptions, button labels and the portfolio link.
-- `src/data/gallery.yaml`: photo order, rows and alt text, identical to `handoff/data/gallery.yaml`.
+- `src/i18n/*.yaml`: the page copy in each language.
+- `src/i18n/strings.ts`: strings outside the page copy, such as search titles and descriptions, button labels and the portfolio link.
+- `src/data/gallery.yaml`: photo order, rows and alt text.
 - `src/images/`: photos, 2000 px on the long side.
-- `handoff/`: the original spec and design references.
 
 ## Deploy
 

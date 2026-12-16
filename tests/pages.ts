@@ -16,10 +16,10 @@ function readYaml(path: string) {
 }
 
 function strings(locale: Locale) {
-  return readYaml(`handoff/i18n/${locale}.yaml`) as Record<string, string>;
+  return readYaml(`src/i18n/${locale}.yaml`) as Record<string, string>;
 }
 
-export const gallery = readYaml('handoff/data/gallery.yaml') as Gallery;
+export const gallery = readYaml('src/data/gallery.yaml') as Gallery;
 
 export const pages = [
   {
