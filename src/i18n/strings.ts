@@ -27,7 +27,10 @@ type HandoffKey =
 // The YAML files are approved copy, kept identical to handoff/i18n. Strings they lack go here.
 const additions = {
   et: {
-    page_title: 'Andri Jasinski, spordifotograaf',
+    preview_title: 'Andri Jasinski, spordifotograaf',
+    search_title: 'Andri Jasinski, spordifotograaf Tallinnas ja Tartus',
+    search_description:
+      'Spordifotograaf Tallinnas, Tartus, Riias ja Helsingis. Poks, võitlussport, ameerika jalgpall ja teised alad. Saada kuupäev ja koht, hinna saadan vastu.',
     nav_label: 'Peamenüü',
     languages_label: 'Keel',
     lightbox_previous: 'eelmine foto',
@@ -35,7 +38,10 @@ const additions = {
     portfolio: 'kogu portfoolio',
   },
   en: {
-    page_title: 'Andri Jasinski, sports photographer',
+    preview_title: 'Andri Jasinski, sports photographer',
+    search_title: 'Andri Jasinski, sports photographer in Tallinn, Riga, Helsinki',
+    search_description:
+      "Sports photographer in Tallinn, Tartu, Riga and Helsinki. Boxing, combat sports, American football and more. Send the date and venue, I'll send a quote.",
     nav_label: 'Main menu',
     languages_label: 'Language',
     lightbox_previous: 'previous photo',
@@ -43,7 +49,10 @@ const additions = {
     portfolio: 'full portfolio',
   },
   ru: {
-    page_title: 'Andri Jasinski, спортивный фотограф',
+    preview_title: 'Andri Jasinski, спортивный фотограф',
+    search_title: 'Andri Jasinski, спортивный фотограф в Таллинне, Тарту и Риге',
+    search_description:
+      'Спортивный фотограф в Таллинне, Тарту, Риге и Хельсинки. Бокс, единоборства, американский футбол и другие виды спорта. Пришли дату и место, я пришлю цену.',
     nav_label: 'Главное меню',
     languages_label: 'Язык',
     lightbox_previous: 'предыдущее фото',

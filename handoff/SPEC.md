@@ -56,8 +56,9 @@ A handoff from the design phase. The design is final. Build it as a new, separat
 
 ## SEO and sharing
 
-- Title per language: "Andri Jasinski, spordifotograaf" / "Andri Jasinski, sports photographer" / "Andri Jasinski, спортивный фотограф". The name stays in Latin script in every language.
-- Meta description: use the hero text of that language.
+- Search title and description per language: `search_title` and `search_description` in `src/i18n/strings.ts`.
+- Link preview title per language: "Andri Jasinski, spordifotograaf" / "Andri Jasinski, sports photographer" / "Andri Jasinski, спортивный фотограф". The name stays in Latin script in every language.
+- Link preview description: use the hero text of that language.
 - Open Graph image: `p10.jpg` cropped to 1200 × 630.
 
 ## Not decided yet (ask Andri)

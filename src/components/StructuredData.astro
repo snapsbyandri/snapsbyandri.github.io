@@ -1,0 +1,48 @@
+---
+import { instagramUrl } from '../data/links';
+import { locales } from '../i18n/locales';
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const person = { '@id': absolute('/#person') };
+
+const graph = [
+  {
+    '@type': 'WebSite',
+    '@id': absolute('/#website'),
+    name: 'snaps by andri',
+    url: absolute('/'),
+    inLanguage: locales,
+    publisher: person,
+  },
+  {
+    '@type': 'Person',
+    ...person,
+    name: 'Andri Jasinski',
+    jobTitle: t.label,
+    url: absolute('/'),
+    sameAs: [instagramUrl],
+  },
+  {
+    '@type': 'Service',
+    '@id': absolute('/#service'),
+    serviceType: 'Sports photography',
+    provider: person,
+    areaServed: [
+      ...['Estonia', 'Latvia', 'Finland'].map((name) => ({ '@type': 'Country', name })),
+      ...['Tallinn', 'Tartu', 'Riga', 'Helsinki'].map((name) => ({ '@type': 'City', name })),
+    ],
+  },
+];
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}
+/>

@@ -1,4 +1,5 @@
 ---
+import { instagramUrl } from '../data/links';
 import type { Strings } from '../i18n/strings';
 
 interface Props {
@@ -16,7 +17,7 @@ const { t } = Astro.props;
     <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
     <span class="instagram">
       instagram{' '}
-      <a href="https://instagram.com/andrijasinski" target="_blank" rel="noopener">@andrijasinski</a>
+      <a href={instagramUrl} target="_blank" rel="noopener">@andrijasinski</a>
     </span>
   </div>
 </section>
