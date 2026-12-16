@@ -21,7 +21,7 @@ for (const { locale, path, t } of pages) {
     await expect(instagram).toHaveAttribute('target', '_blank');
     await expect(page.getByRole('link', { name: portfolioLabels[locale] })).toHaveAttribute(
       'href',
-      'https://portfolio.andrijasinski.eu',
+      'https://portfolio.andrijasinski.eu/tags/sports-portfolio/',
     );
   });
 }
