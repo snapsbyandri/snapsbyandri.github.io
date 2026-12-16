@@ -1,8 +1,10 @@
 ---
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import StructuredData from '../components/StructuredData.astro';
 import { hero } from '../data/gallery';
-import { defaultLocale, locales, type Locale } from '../i18n/locales';
+import { alternates } from '../i18n/alternates';
+import type { Locale } from '../i18n/locales';
 import type { Strings } from '../i18n/strings';
 import '../styles/global.css';
 
@@ -27,26 +29,22 @@ const openGraphLocales = { et: 'et_EE', en: 'en_US', ru: 'ru_RU' };
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>{t.page_title}</title>
-    <meta name="description" content={t.hero_text} />
+    <title>{t.search_title}</title>
+    <meta name="description" content={t.search_description} />
     <link rel="canonical" href={url} />
-    {
-      locales.map((code) => (
-        <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, '')} />
-      ))
-    }
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, '')} />
+    {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="snaps by andri" />
     <meta property="og:locale" content={openGraphLocales[locale]} />
     <meta property="og:url" content={url} />
-    <meta property="og:title" content={t.page_title} />
+    <meta property="og:title" content={t.preview_title} />
     <meta property="og:description" content={t.hero_text} />
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={hero.alt[locale]} />
     <meta name="twitter:card" content="summary_large_image" />
+    <StructuredData t={t} />
     <Font cssVariable="--font-serif" preload={[{ weight: 500, style: 'normal', subset }]} />
     <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal', subset }]} />
   </head>
