@@ -1,21 +1,37 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { locales, type Locale } from '../i18n/locales';
+import { albumsPath, homePath, type PagePath } from '../i18n/paths';
 import type { Strings } from '../i18n/strings';
 
 interface Props {
   locale: Locale;
   t: Strings;
+  path: PagePath;
 }
 
-const { locale, t } = Astro.props;
+const { locale, t, path } = Astro.props;
+const isHome = path === homePath;
+const isAlbumList = path === albumsPath;
+const albumsCurrent = isHome ? undefined : isAlbumList ? 'page' : 'true';
 ---
 
 <header class="container">
   <nav class="sections" aria-label={t.nav_label}>
-    <a href="#enne">{t.nav_before}</a>
-    <a href="#ajal">{t.nav_now}</a>
-    <a href="#parast">{t.nav_after}</a>
+    {
+      isHome ? (
+        <>
+          <a href="#enne">{t.nav_before}</a>
+          <a href="#ajal">{t.nav_now}</a>
+          <a href="#parast">{t.nav_after}</a>
+        </>
+      ) : (
+        <a href={getRelativeLocaleUrl(locale, '')}>{t.nav_home}</a>
+      )
+    }
+    <a href={getRelativeLocaleUrl(locale, albumsPath[locale])} aria-current={albumsCurrent}>
+      {t.nav_albums}
+    </a>
     <a href="#kontakt" class="contact">{t.nav_contact}</a>
   </nav>
   <nav class="languages" aria-label={t.languages_label}>
@@ -24,7 +40,7 @@ const { locale, t } = Astro.props;
         <>
           {index > 0 && <span aria-hidden="true">/</span>}
           <a
-            href={getRelativeLocaleUrl(code, '')}
+            href={getRelativeLocaleUrl(code, path[code])}
             lang={code}
             hreflang={code}
             aria-current={code === locale ? 'page' : undefined}
@@ -39,14 +55,11 @@ const { locale, t } = Astro.props;
 
 <style>
   header {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 12px;
+    gap: 6px 12px;
     padding-block: 18px;
     font-size: 12px;
   }
@@ -60,6 +73,10 @@ const { locale, t } = Astro.props;
     text-decoration: none;
   }
 
+  .sections [aria-current] {
+    text-decoration: underline;
+  }
+
   .languages {
     gap: 6px;
   }
@@ -70,6 +87,16 @@ const { locale, t } = Astro.props;
 
   .languages a:hover {
     opacity: 1;
+  }
+
+  @media (max-width: 359px) {
+    header {
+      font-size: 11px;
+    }
+
+    .sections {
+      gap: 8px;
+    }
   }
 
   @media (min-width: 700px) {

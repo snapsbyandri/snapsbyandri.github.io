@@ -18,13 +18,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('counts each photo of the act once and wraps inside the act', async ({ page }) => {
-  for (const [act, total] of [['enne', '07'], ['ajal', '12'], ['parast', '11']]) {
+  for (const [act, total] of [['enne', '7'], ['ajal', '12'], ['parast', '11']]) {
     await photo(page, act, 1).click();
-    await expect(counter(page)).toHaveText(`01 / ${total}`);
+    await expect(counter(page)).toHaveText(`1 / ${total}`);
     await page.keyboard.press('ArrowLeft');
     await expect(counter(page)).toHaveText(`${total} / ${total}`);
     await page.keyboard.press('ArrowRight');
-    await expect(counter(page)).toHaveText(`01 / ${total}`);
+    await expect(counter(page)).toHaveText(`1 / ${total}`);
     await page.keyboard.press('Escape');
   }
 });
@@ -87,10 +87,10 @@ test.describe('desktop', () => {
     await photo(page, 'parast', 1).click();
     await expect(page.locator('#lightbox .marks span')).toHaveCount(11);
     await page.getByRole('button', { name: 'järgmine foto' }).click();
-    await expect(counter(page)).toHaveText('02 / 11');
+    await expect(counter(page)).toHaveText('2 / 11');
     await expect(page.locator('#lightbox .marks span').nth(1)).toHaveClass('current');
     await page.getByRole('button', { name: 'eelmine foto' }).click();
-    await expect(counter(page)).toHaveText('01 / 11');
+    await expect(counter(page)).toHaveText('1 / 11');
     await page.getByRole('button', { name: 'sulge' }).click();
     await expect(page.getByRole('dialog')).toBeHidden();
   });
@@ -102,9 +102,9 @@ test.describe('mobile', () => {
   test('moves on horizontal swipes and closes on a swipe down', async ({ page }) => {
     await photo(page, 'parast', 1).tap();
     await swipe(page, [300, 400], [100, 420]);
-    await expect(counter(page)).toHaveText('02 / 11');
+    await expect(counter(page)).toHaveText('2 / 11');
     await swipe(page, [100, 400], [300, 380]);
-    await expect(counter(page)).toHaveText('01 / 11');
+    await expect(counter(page)).toHaveText('1 / 11');
     await swipe(page, [200, 400], [200, 300]);
     await expect(page.getByRole('dialog')).toBeVisible();
     await swipe(page, [200, 300], [210, 500]);

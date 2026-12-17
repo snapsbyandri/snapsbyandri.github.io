@@ -1,14 +1,19 @@
 import { load } from 'js-yaml';
 import type { Locale } from './locales';
 import en from './en.yaml?raw';
+import enAlbums from './en.albums.yaml?raw';
 import et from './et.yaml?raw';
+import etAlbums from './et.albums.yaml?raw';
 import ru from './ru.yaml?raw';
+import ruAlbums from './ru.albums.yaml?raw';
 
 type CopyKey =
   | 'nav_before'
   | 'nav_now'
   | 'nav_after'
   | 'nav_contact'
+  | 'nav_home'
+  | 'nav_albums'
   | 'label'
   | 'hero_text'
   | 'intro'
@@ -31,7 +36,14 @@ type CopyKey =
   | 'contact_offer'
   | 'contact_credits'
   | 'lightbox_close'
-  | 'lightbox_swipe';
+  | 'lightbox_swipe'
+  | 'albums_title'
+  | 'events_count'
+  | 'photos_count'
+  | 'back'
+  | 'next'
+  | 'media_heading'
+  | 'media_card';
 
 // The YAML files hold the page copy. Labels, search texts and other service strings go here.
 const additions = {
@@ -45,6 +57,8 @@ const additions = {
     lightbox_previous: 'eelmine foto',
     lightbox_next: 'järgmine foto',
     portfolio: 'kogu portfoolio',
+    photo: 'foto',
+    sports_photos: 'spordifotod',
   },
   en: {
     preview_title: 'Andri Jasinski, sports photographer',
@@ -56,6 +70,8 @@ const additions = {
     lightbox_previous: 'previous photo',
     lightbox_next: 'next photo',
     portfolio: 'full portfolio',
+    photo: 'photo',
+    sports_photos: 'sports photos',
   },
   ru: {
     preview_title: 'Andri Jasinski, спортивный фотограф',
@@ -67,13 +83,16 @@ const additions = {
     lightbox_previous: 'предыдущее фото',
     lightbox_next: 'следующее фото',
     portfolio: 'всё портфолио',
+    photo: 'фото',
+    sports_photos: 'спортивные фото',
   },
 };
 
-const copy = { et, en, ru };
+const copy = { et: [et, etAlbums], en: [en, enAlbums], ru: [ru, ruAlbums] };
 
 export type Strings = Record<CopyKey, string> & (typeof additions)[Locale];
 
 export function getStrings(locale: Locale): Strings {
-  return { ...(load(copy[locale]) as Record<CopyKey, string>), ...additions[locale] };
+  const [page, albums] = copy[locale].map((source) => load(source) as Record<CopyKey, string>);
+  return { ...page, ...albums, ...additions[locale] };
 }

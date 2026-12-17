@@ -33,7 +33,6 @@ const { t } = Astro.props;
 
   const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!;
   const part = (selector: string) => dialog.querySelector<HTMLElement>(selector)!;
-  const twoDigits = (value: number) => String(value).padStart(2, '0');
 
   let photos: HTMLElement[] = [];
   let index = 0;
@@ -52,16 +51,16 @@ const { t } = Astro.props;
     img.loading = 'eager';
 
     part('.stage').replaceChildren(picture);
-    part('.position').textContent = twoDigits(index + 1);
-    part('.total').textContent = `/ ${twoDigits(photos.length)}`;
+    part('.position').textContent = String(index + 1);
+    part('.total').textContent = `/ ${photos.length}`;
     [...part('.marks').children].forEach((mark, i) => mark.classList.toggle('current', i === index));
   }
 
   function open(photo: HTMLElement) {
-    const act = photo.closest('[data-act]')!;
+    const gallery = photo.closest('[data-gallery]')!;
     opener = photo;
-    photos = [...act.querySelectorAll<HTMLElement>('.desktop [data-index]')];
-    part('.title').replaceChildren(...act.querySelector('h2')!.cloneNode(true).childNodes);
+    photos = [...gallery.querySelectorAll<HTMLElement>('.desktop [data-index]')];
+    part('.title').replaceChildren(...gallery.querySelector('h1, h2')!.cloneNode(true).childNodes);
     part('.marks').replaceChildren(...photos.map(() => document.createElement('span')));
     show(Number(photo.dataset.index));
     dialog.showModal();
@@ -254,6 +253,8 @@ const { t } = Astro.props;
     .title {
       inset: 51px auto auto var(--edge);
       width: auto;
+      max-width: calc(50% - var(--edge) - 50px);
+      text-align: left;
       translate: 0 -50%;
     }
 
@@ -275,6 +276,7 @@ const { t } = Astro.props;
       position: absolute;
       bottom: 22px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
       width: 100%;

@@ -1,6 +1,6 @@
 # Snaps by Andri
 
-Landing page for sports photographer Andri Jasinski, in Estonian (`/`), English (`/en/`) and Russian (`/ru/`). Built with Astro as a static site.
+Landing page and event albums for sports photographer Andri Jasinski, in Estonian (`/`), English (`/en/`) and Russian (`/ru/`). Built with Astro as a static site.
 
 ## Run
 
@@ -19,10 +19,11 @@ Before the first `npm test`, run `npx playwright install chromium`.
 
 ## Content
 
-- `src/i18n/*.yaml`: the page copy in each language.
+- `src/i18n/*.yaml`: the page copy in each language. The `*.albums.yaml` files hold the copy of the album pages.
 - `src/i18n/strings.ts`: strings outside the page copy, such as search titles and descriptions, button labels and the portfolio link.
 - `src/data/gallery.yaml`: photo order, rows and alt text.
 - `src/images/`: photos, 2000 px on the long side.
+- `src/content/albums/`: one folder per album. [HOW-TO-ADD-ALBUM.md](HOW-TO-ADD-ALBUM.md) explains how to add one.
 
 ## Deploy
 

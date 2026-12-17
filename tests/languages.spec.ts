@@ -1,9 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { pages } from './pages';
+import { albumPages, albums, pages } from './pages';
 
 const site = 'https://andrijasinski.eu';
 
-const alternates = [...pages.map(({ locale, path }) => [locale, site + path]), ['x-default', `${site}/`]];
+function alternatesOf(versions: { locale: string; path: string }[]) {
+  return [
+    ...versions.map(({ locale, path }) => [locale, site + path]),
+    ['x-default', site + versions[0].path],
+  ];
+}
 
 for (const { locale, path, description, previewTitle, t } of pages) {
   test.describe(path, () => {
@@ -35,7 +40,7 @@ for (const { locale, path, description, previewTitle, t } of pages) {
       const links = await page
         .locator('link[rel="alternate"]')
         .evaluateAll((links) => links.map((link) => [link.getAttribute('hreflang'), link.getAttribute('href')]));
-      expect(links).toEqual(alternates);
+      expect(links).toEqual(alternatesOf([...pages]));
 
       const image = await request.get('/og.jpg');
       expect(image.headers()['content-type']).toContain('image/jpeg');
@@ -95,7 +100,7 @@ for (const { locale, path, description, previewTitle, t } of pages) {
   });
 }
 
-test('lists every language page in the sitemap and links to it from robots.txt', async ({ page, request }) => {
+test('lists every page in the sitemap and links to it from robots.txt', async ({ page, request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 
@@ -113,5 +118,15 @@ test('lists every language page in the sitemap and links to it from robots.txt',
       ]),
     }));
   }, await sitemap.text());
-  expect(urls).toEqual(pages.map(({ path }) => ({ loc: site + path, alternates })));
+  const everyPage = [
+    [...pages],
+    ...['', ...albums.map(({ slug }) => `${slug}/`)].map((inner) =>
+      albumPages.map(({ locale, path }) => ({ locale, path: path + inner })),
+    ),
+  ];
+  expect(urls).toEqual(
+    everyPage.flatMap((versions) =>
+      versions.map(({ path }) => ({ loc: site + path, alternates: alternatesOf(versions) })),
+    ),
+  );
 });

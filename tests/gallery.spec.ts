@@ -11,9 +11,10 @@ test.describe('galleries', () => {
       page,
     }, { project }) => {
       const mobile = project.name === 'mobile';
+      const altOf = (name: string) => section.desktop_rows.flat().find(({ file }) => file === name)!.alt.et;
       const expectedRows = mobile
-        ? section.mobile_rows
-        : section.desktop_rows.map((row) => row.map(({ file }) => file));
+        ? section.mobile_rows.map((row) => row.map((file) => altOf(file)))
+        : section.desktop_rows.map((row) => row.map(({ alt }) => alt.et));
 
       const rows = await page.locator(`#${section.html_id} .row:visible`).evaluateAll((elements) =>
         elements.map((row) => {
@@ -25,7 +26,7 @@ test.describe('galleries', () => {
               const box = img.getBoundingClientRect();
               return {
                 width: box.width,
-                file: `${img.getAttribute('src')!.match(/([pn]\d\d)\./)![1]}.jpg`,
+                alt: img.getAttribute('alt'),
                 left: box.left,
                 right: box.right,
                 height: box.height,
@@ -36,7 +37,7 @@ test.describe('galleries', () => {
         }),
       );
 
-      expect(rows.map(({ photos }) => photos.map(({ file }) => file))).toEqual(expectedRows);
+      expect(rows.map(({ photos }) => photos.map(({ alt }) => alt))).toEqual(expectedRows);
       for (const { left, right, photos } of rows) {
         const heights = photos.map(({ height }) => height);
         // Aspects in gallery.yaml are rounded, which leaves up to 1.25 px between neighbours.
@@ -54,24 +55,24 @@ test.describe('galleries', () => {
       }
     });
   }
+});
 
-  test('downloads each gallery photo once and nothing for the hidden grouping', async ({ page }) => {
-    const requested: string[] = [];
-    page.on('request', (request) => {
-      const isHero = request.url().includes('/p10.');
-      if (request.url().match(/\/_astro\/[pn]\d\d\./) && !isHero) requested.push(request.url());
-    });
-    await page.reload();
-    const visible = page.locator('[data-act] img:visible');
-    for (const img of await visible.all()) {
-      await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
-    }
-
-    const shown = await visible.evaluateAll((list: HTMLImageElement[]) => list.map((img) => img.currentSrc));
-    expect(requested.toSorted()).toEqual(shown.toSorted());
-    expect(shown.every((url) => url.endsWith('.webp'))).toBe(true);
+test('downloads each gallery photo once and nothing for the hidden grouping', async ({ page }) => {
+  const requested: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image' && request.url().includes('/_astro/')) requested.push(request.url());
   });
+  await page.goto('/');
+  const visible = page.locator('[data-gallery] img:visible');
+  for (const img of await visible.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+  }
+
+  const shown = await visible.evaluateAll((list: HTMLImageElement[]) => list.map((img) => img.currentSrc));
+  const hero = await page.locator('.hero img').evaluate((img: HTMLImageElement) => img.currentSrc);
+  expect(requested.toSorted()).toEqual([hero, ...shown].toSorted());
+  expect(shown.every((url) => url.endsWith('.webp'))).toBe(true);
 });
 
 for (const { locale, path } of pages) {
@@ -80,7 +81,7 @@ for (const { locale, path } of pages) {
     const alts = gallery.sections.flatMap(({ desktop_rows }) =>
       desktop_rows.flat().map(({ alt }) => alt[locale]),
     );
-    const images = page.locator('[data-act] img:visible');
+    const images = page.locator('[data-gallery] img:visible');
     expect(await images.evaluateAll((list) => list.map((img) => img.getAttribute('alt')))).toEqual(alts);
     for (const img of await images.all()) {
       await expect(img).toHaveAttribute('width', /^\d+$/);
