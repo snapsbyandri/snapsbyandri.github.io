@@ -1,0 +1,91 @@
+---
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+const rows = ['sports', 'area', 'photos', 'usage'] as const;
+---
+
+<section class="container">
+  <div class="content">
+    <h2>{t.service_title}</h2>
+    <dl>
+      {
+        rows.map((row) => (
+          <div>
+            <dt>{t[`service_${row}_label`]}</dt>
+            <dd>{t[`service_${row}`]}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: 72px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  dl > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--dim);
+  }
+
+  @media (min-width: 700px) {
+    section {
+      padding-top: 110px;
+    }
+
+    .content {
+      flex-direction: row;
+      gap: 48px;
+      justify-content: space-between;
+      padding-top: 24px;
+    }
+
+    h2 {
+      font-size: clamp(56px, 7vw, 104px);
+    }
+
+    dl {
+      flex: 0 1 560px;
+    }
+
+    dl > div {
+      grid-template-columns: 120px 1fr;
+      padding-block: 16px;
+    }
+  }
+</style>

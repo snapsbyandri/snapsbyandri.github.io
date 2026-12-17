@@ -10,7 +10,7 @@ for (const { locale, path, title, t } of pages) {
     test('shows the hero and intro in the page language', async ({ page }) => {
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page).toHaveTitle(title);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('AndriJasinski');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${t.label} AndriJasinski`);
       await expect(page.getByText(t.label, { exact: true })).toBeVisible();
       await expect(page.getByText(t.hero_text)).toBeVisible();
       await expect(page.getByText(t.intro)).toBeVisible();

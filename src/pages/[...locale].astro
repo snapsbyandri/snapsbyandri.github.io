@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Service from '../components/Service.astro';
 import { acts } from '../data/gallery';
 import { defaultLocale, locales, type Locale } from '../i18n/locales';
 import { getStrings } from '../i18n/strings';
@@ -30,6 +31,7 @@ const t = getStrings(locale);
     <Hero locale={locale} t={t} />
     <Intro t={t} />
     {acts.map((act) => <Act act={act} locale={locale} t={t} />)}
+    <Service t={t} />
     <Contact t={t} />
   </main>
   <Footer t={t} />

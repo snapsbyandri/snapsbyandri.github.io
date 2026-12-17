@@ -28,10 +28,10 @@ const { locale, t } = Astro.props;
     />
   </div>
   <div class="container text">
-    <div class="name">
-      <p class="label">{t.label}</p>
-      <h1>Andri<br />Jasinski</h1>
-    </div>
+    <h1>
+      <span class="label">{t.label}</span>{' '}
+      <span class="name">Andri<br />Jasinski</span>
+    </h1>
     <p class="about">{t.hero_text}</p>
   </div>
 </section>
@@ -70,19 +70,21 @@ const { locale, t } = Astro.props;
     gap: 14px;
   }
 
-  .name {
+  h1 {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
 
   .label {
-    font-size: 12px;
+    font: 400 12px/1.65 var(--font-mono);
+    letter-spacing: normal;
   }
 
-  h1 {
+  .name {
     font-size: min(88px, 24vw);
     line-height: 0.86;
+    letter-spacing: -0.01em;
   }
 
   .about {
@@ -129,7 +131,7 @@ const { locale, t } = Astro.props;
       justify-content: space-between;
     }
 
-    .name {
+    h1 {
       gap: 18px;
     }
 
@@ -137,7 +139,7 @@ const { locale, t } = Astro.props;
       font-size: 13px;
     }
 
-    h1 {
+    .name {
       font-size: clamp(80px, 11vw, 184px);
     }
 
