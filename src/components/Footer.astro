@@ -21,10 +21,17 @@ const { t } = Astro.props;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    padding-block: 18px 24px;
-    border-top: 1px solid var(--line);
+    padding-bottom: 24px;
     color: var(--dim);
     font-size: 11px;
+  }
+
+  footer::before {
+    content: '';
+    flex-basis: 100%;
+    order: -2;
+    margin-bottom: 6px;
+    border-top: 1px solid var(--line);
   }
 
   a {
@@ -35,8 +42,11 @@ const { t } = Astro.props;
 
   @media (min-width: 700px) {
     footer {
-      padding-block: 24px;
       font-size: 12px;
+    }
+
+    footer::before {
+      margin-bottom: 12px;
     }
 
     a {

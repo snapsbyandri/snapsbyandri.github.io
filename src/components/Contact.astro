@@ -10,30 +10,34 @@ const { t } = Astro.props;
 ---
 
 <section id="kontakt" class="container">
-  <h2 set:html={t.contact_title_html} />
-  <div>
-    <p class="offer">{t.contact_offer}</p>
-    <p class="credits">{t.contact_credits}</p>
-    <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
-    <span class="instagram">
-      instagram{' '}
-      <a href={instagramUrl} target="_blank" rel="noopener">@andrijasinski</a>
-    </span>
+  <div class="split">
+    <h2 set:html={t.contact_title_html} />
+    <div class="details">
+      <p class="offer">{t.contact_offer}</p>
+      <p class="credits">{t.contact_credits}</p>
+      <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
+      <span class="instagram">
+        instagram{' '}
+        <a href={instagramUrl} target="_blank" rel="noopener">@andrijasinski</a>
+      </span>
+    </div>
   </div>
 </section>
 
 <style>
   section {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-block: 96px 72px;
+    padding-block: 72px;
   }
 
-  div {
+  .details {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
+  }
+
+  p {
+    text-wrap: balance;
   }
 
   .offer,
@@ -56,20 +60,12 @@ const { t } = Astro.props;
 
   @media (min-width: 700px) {
     section {
-      flex-flow: row wrap;
-      gap: 48px 80px;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding-block: 150px 120px;
+      padding-block: 110px;
     }
 
-    h2 {
-      flex: 1 1 560px;
-    }
-
-    div {
-      flex: 0 1 380px;
+    .details {
       gap: 14px;
+      padding-top: 16px;
     }
 
     .credits {

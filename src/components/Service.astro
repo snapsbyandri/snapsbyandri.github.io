@@ -10,7 +10,7 @@ const rows = ['sports', 'area', 'photos', 'usage'] as const;
 ---
 
 <section class="container">
-  <div class="content">
+  <div class="split">
     <h2>{t.service_title}</h2>
     <dl>
       {
@@ -28,14 +28,6 @@ const rows = ['sports', 'area', 'photos', 'usage'] as const;
 <style>
   section {
     padding-top: 72px;
-  }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
   }
 
   dl,
@@ -61,17 +53,6 @@ const rows = ['sports', 'area', 'photos', 'usage'] as const;
   @media (min-width: 700px) {
     section {
       padding-top: 110px;
-    }
-
-    .content {
-      flex-direction: row;
-      gap: 48px;
-      justify-content: space-between;
-      padding-top: 24px;
-    }
-
-    dl {
-      flex: 0 1 560px;
     }
 
     dl > div {
