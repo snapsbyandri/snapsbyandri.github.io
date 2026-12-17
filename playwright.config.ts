@@ -5,7 +5,10 @@ const baseURL = 'http://localhost:4399';
 export default defineConfig({
   testDir: 'tests',
   forbidOnly: !!process.env.CI,
-  use: { baseURL },
+  use: {
+    baseURL,
+    launchOptions: { args: ['--host-resolver-rules=MAP *.umami.is ~NOTFOUND'] },
+  },
   projects: [
     {
       name: 'desktop',

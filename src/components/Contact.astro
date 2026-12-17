@@ -24,10 +24,13 @@ const { locale, t, media = [] } = Astro.props;
         <Credits locale={locale} t={t} />
         <Outlets media={media} t={t} />
       </div>
-      <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
+      {/* On the link itself, Umami would hold the mail app back until its server answers. */}
+      <span class="email" data-umami-event="email">
+        <a href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
+      </span>
       <span class="instagram">
         instagram{' '}
-        <a href={instagramUrl} target="_blank" rel="noopener">@andrijasinski</a>
+        <a href={instagramUrl} target="_blank" rel="noopener" data-umami-event="instagram">@andrijasinski</a>
       </span>
     </div>
   </div>
