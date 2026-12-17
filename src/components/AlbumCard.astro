@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { Album } from '../data/albums';
+import { countOf } from '../i18n/count';
+import type { Locale } from '../i18n/locales';
+import { albumPath } from '../i18n/paths';
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  album: Album;
+  locale: Locale;
+  t: Strings;
+}
+
+const { album, locale, t } = Astro.props;
+const { slug, number, title, date, place, photos, cover, media } = album;
+const outlets = media.filter(
+  ({ outlet }, index) => media.findIndex((other) => other.outlet === outlet) === index,
+);
+---
+
+<article>
+  <a class="album" href={getRelativeLocaleUrl(locale, albumPath(slug)[locale])}>
+    <Picture
+      src={cover.image}
+      alt=""
+      formats={['webp']}
+      fallbackFormat="jpeg"
+      widths={[800, 1400]}
+      sizes="(min-width: 1440px) 656px, (min-width: 700px) 50vw, 100vw"
+      loading={number === '01' ? 'eager' : 'lazy'}
+    />
+    <div class="heading">
+      <h2><span class="numeral">{number}{' '}</span>{title}</h2>
+      <span class="count">{countOf(t.photos_count, photos.length, locale)}</span>
+    </div>
+    <span class="place">{date} · {place}</span>
+  </a>
+  {
+    outlets.length > 0 && (
+      <p>
+        {t.media_card}:{' '}
+        {outlets.map(({ outlet, url }, index) => (
+          <>
+            {index > 0 && ' · '}
+            <a href={url} target="_blank" rel="noopener">{outlet} ↗</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  article {
+    font-size: 11px;
+  }
+
+  .album {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .album :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  h2 {
+    font-size: 34px;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  h2 .numeral {
+    margin-right: 5px;
+    font-size: 0.6em;
+  }
+
+  .count,
+  p {
+    color: var(--muted);
+  }
+
+  p a {
+    color: inherit;
+  }
+
+  .place {
+    margin-top: 4px;
+    color: var(--dim);
+  }
+
+  @media (min-width: 700px) {
+    article {
+      font-size: 12px;
+    }
+
+    .heading {
+      margin-top: 16px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 3.4vw, 48px);
+    }
+
+    .place {
+      margin-top: 8px;
+    }
+
+    p {
+      margin-top: 6px;
+    }
+  }
+</style>

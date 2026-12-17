@@ -1,0 +1,9 @@
+nav_home: home
+nav_albums: albums
+albums_title: Albums
+events_count: '{n} events'
+photos_count: '{n} photos'
+back: ← All albums
+next: Next album →
+media_heading: Photos in the press
+media_card: In the press

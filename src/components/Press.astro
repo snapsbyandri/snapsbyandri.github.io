@@ -1,0 +1,73 @@
+---
+import type { Album } from '../data/albums';
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  media: Album['media'];
+  t: Strings;
+}
+
+const { media, t } = Astro.props;
+---
+
+<section>
+  <h2>{t.media_heading}</h2>
+  {
+    media.map(({ outlet, title, url }) => (
+      <a href={url} target="_blank" rel="noopener">
+        <span class="outlet">{outlet}</span>
+        <span class="title">{title}</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    ))
+  }
+</section>
+
+<style>
+  h2 {
+    margin-bottom: 16px;
+    font-size: 40px;
+  }
+
+  a {
+    display: grid;
+    gap: 4px;
+    align-items: baseline;
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .outlet {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .title {
+    font: 400 24px/1.15 var(--font-serif);
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    h2 {
+      font-size: 56px;
+    }
+
+    a {
+      grid-template-columns: 180px 1fr 40px;
+      gap: 24px;
+    }
+
+    .title {
+      font-size: 30px;
+    }
+
+    .arrow {
+      display: inline;
+      text-align: right;
+    }
+  }
+</style>

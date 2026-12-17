@@ -14,7 +14,7 @@ const { act, locale, t } = Astro.props;
 const numerals = { before: 'I.', now: 'II.', after: 'III.' };
 ---
 
-<section id={act.htmlId} class="container" data-act>
+<section id={act.htmlId} class="container" data-gallery>
   <div class="heading">
     <h2><span class="numeral">{numerals[act.id]}</span> {t[`${act.id}_title`]}</h2>
     <p>{t[`${act.id}_caption`]}</p>

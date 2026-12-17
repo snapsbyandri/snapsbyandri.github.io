@@ -15,7 +15,7 @@ export default defineConfig({
       name: 'Cormorant Garamond',
       cssVariable: '--font-serif',
       provider: fontProviders.google(),
-      weights: [500],
+      weights: [400, 500],
       styles: ['normal', 'italic'],
       subsets,
       fallbacks: ['serif'],

@@ -1,0 +1,170 @@
+---
+import { getImage } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Gallery from '../../components/Gallery.astro';
+import Header from '../../components/Header.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import Press from '../../components/Press.astro';
+import { getAlbums, type Album } from '../../data/albums';
+import { desktopRows, mobileRows } from '../../data/rows';
+import { countOf } from '../../i18n/count';
+import { locales, type Locale } from '../../i18n/locales';
+import { albumPath, albumsParam, albumsPath } from '../../i18n/paths';
+import { getStrings } from '../../i18n/strings';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const albums = await getAlbums();
+  return locales.flatMap((locale) =>
+    albums.map((album, index) => ({
+      params: { albums: albumsParam(locale), slug: album.slug },
+      props: { locale, album, next: albums[(index + 1) % albums.length] },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  album: Album;
+  next: Album;
+}
+
+const { locale, album, next } = Astro.props;
+const { title, number, date, place, photos, cover, media } = album;
+const t = getStrings(locale);
+const path = albumPath(album.slug);
+const previewImage = await getImage({
+  src: cover.image,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpeg',
+});
+---
+
+<Layout
+  locale={locale}
+  t={t}
+  path={path}
+  title={`${title}, Andri Jasinski`}
+  description={`${title}, ${t.sports_photos}: ${date}, ${place}`}
+  preview={{ image: previewImage.src, imageAlt: cover.alt[locale] }}
+>
+  <Header locale={locale} t={t} path={path} />
+  <main>
+    <div class="container album">
+      <a class="back" href={getRelativeLocaleUrl(locale, albumsPath[locale])}>{t.back}</a>
+      <section data-gallery>
+        <div class="heading">
+          <h1><span class="numeral">{number}{' '}</span>{title}</h1>
+          <p>{date} · {place} · {countOf(t.photos_count, photos.length, locale)}</p>
+        </div>
+        <Gallery rows={desktopRows(photos)} layout="desktop" locale={locale} />
+        <Gallery rows={mobileRows(photos)} layout="mobile" locale={locale} />
+      </section>
+      {media.length > 0 && <Press media={media} t={t} />}
+      {
+        next !== album && (
+          <a class="next" href={getRelativeLocaleUrl(locale, albumPath(next.slug)[locale])}>
+            <span>{t.next}</span>
+            <span class="next-title">{next.title}</span>
+          </a>
+        )
+      }
+    </div>
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+  <Lightbox t={t} />
+</Layout>
+
+<style>
+  .album,
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .album {
+    padding-block: 24px;
+  }
+
+  .back {
+    align-self: flex-start;
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-size: 56px;
+    line-height: 0.92;
+    overflow-wrap: anywhere;
+  }
+
+  h1 .numeral {
+    margin-right: 8px;
+    font-size: 0.5em;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+    text-decoration: none;
+  }
+
+  .next-title {
+    color: var(--text);
+    font: 400 36px/1 var(--font-serif);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 700px) {
+    .album,
+    section {
+      gap: 48px;
+    }
+
+    .album {
+      padding-block: 56px 70px;
+    }
+
+    h1 {
+      font-size: clamp(56px, 8.4vw, 120px);
+    }
+
+    h1 .numeral {
+      margin-right: 0;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+    .next-title {
+      font-size: 56px;
+    }
+  }
+</style>

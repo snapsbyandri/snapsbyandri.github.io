@@ -1,0 +1,99 @@
+---
+import AlbumCard from '../../components/AlbumCard.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { getAlbums } from '../../data/albums';
+import { countOf } from '../../i18n/count';
+import { locales, type Locale } from '../../i18n/locales';
+import { albumsParam, albumsPath } from '../../i18n/paths';
+import { getStrings } from '../../i18n/strings';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { albums: albumsParam(locale) }, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getStrings(locale);
+const albums = await getAlbums();
+---
+
+<Layout
+  locale={locale}
+  t={t}
+  path={albumsPath}
+  title={`${t.albums_title}, Andri Jasinski`}
+  description={`${t.albums_title}, ${t.sports_photos}: ${albums.map(({ title }) => title).join(', ')}`}
+>
+  <Header locale={locale} t={t} path={albumsPath} />
+  <main>
+    <section class="container">
+      <div class="heading">
+        <h1>{t.albums_title}</h1>
+        <p>{countOf(t.events_count, albums.length, locale)}</p>
+      </div>
+      <ul>
+        {albums.map((album) => <li><AlbumCard album={album} locale={locale} t={t} /></li>)}
+      </ul>
+    </section>
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+</Layout>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-block: 40px 24px;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-size: min(88px, 22.6vw);
+    line-height: 0.9;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  ul {
+    display: grid;
+    gap: 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    section {
+      gap: 64px;
+      padding-block: 80px 70px;
+    }
+
+    h1 {
+      font-size: clamp(88px, 10.4vw, 150px);
+    }
+
+    ul {
+      grid-template-columns: 1fr 1fr;
+      gap: 72px 48px;
+    }
+  }
+</style>
