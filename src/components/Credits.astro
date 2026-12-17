@@ -1,0 +1,36 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getAlbums } from '../data/albums';
+import type { Locale } from '../i18n/locales';
+import { albumPath } from '../i18n/paths';
+import type { Strings } from '../i18n/strings';
+
+interface Props {
+  locale: Locale;
+  t: Strings;
+}
+
+const { locale, t } = Astro.props;
+const albums = await getAlbums();
+const titles = albums
+  .map(({ title }) => title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  .toSorted((a, b) => b.length - a.length);
+const parts = t.contact_credits.split(new RegExp(`(${titles.join('|')})`)).map((text) => ({
+  text,
+  album: albums.find(({ title }) => title === text),
+}));
+---
+
+<p>
+  {
+    parts.map(({ text, album }) =>
+      album ? <a href={getRelativeLocaleUrl(locale, albumPath(album.slug)[locale])}>{text}</a> : text,
+    )
+  }
+</p>
+
+<style>
+  a {
+    color: inherit;
+  }
+</style>

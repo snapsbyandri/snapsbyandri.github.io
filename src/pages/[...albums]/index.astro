@@ -41,7 +41,7 @@ const albums = await getAlbums();
         {albums.map((album) => <li><AlbumCard album={album} locale={locale} t={t} /></li>)}
       </ul>
     </section>
-    <Contact t={t} />
+    <Contact locale={locale} t={t} />
   </main>
   <Footer t={t} />
 </Layout>

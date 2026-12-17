@@ -1,12 +1,18 @@
 ---
+import type { Album } from '../data/albums';
 import { instagramUrl } from '../data/links';
+import type { Locale } from '../i18n/locales';
 import type { Strings } from '../i18n/strings';
+import Credits from './Credits.astro';
+import Outlets from './Outlets.astro';
 
 interface Props {
+  locale: Locale;
   t: Strings;
+  media?: Album['media'];
 }
 
-const { t } = Astro.props;
+const { locale, t, media = [] } = Astro.props;
 ---
 
 <section id="kontakt" class="container">
@@ -14,7 +20,10 @@ const { t } = Astro.props;
     <h2 set:html={t.contact_title_html} />
     <div class="details">
       <p class="offer">{t.contact_offer}</p>
-      <p class="credits">{t.contact_credits}</p>
+      <div class="credits">
+        <Credits locale={locale} t={t} />
+        <Outlets media={media} t={t} />
+      </div>
       <a class="email" href="mailto:andri.jasinski@gmail.com">andri.jasinski@gmail.com</a>
       <span class="instagram">
         instagram{' '}
@@ -36,7 +45,7 @@ const { t } = Astro.props;
     gap: 12px;
   }
 
-  p {
+  .details :global(p) {
     text-wrap: pretty;
   }
 
