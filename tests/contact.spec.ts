@@ -35,6 +35,8 @@ for (const { locale, path, t } of pages) {
     const instagram = contact.getByRole('link', { name: '@andrijasinski' });
     await expect(instagram).toHaveAttribute('href', 'https://instagram.com/andrijasinski');
     await expect(instagram).toHaveAttribute('target', '_blank');
+    await expect(instagram).toHaveAttribute('data-umami-event', 'instagram');
+    await expect(contact.locator('[data-umami-event="email"]')).toHaveText('andri.jasinski@gmail.com');
     await expect(page.getByRole('link', { name: portfolioLabels[locale] })).toHaveAttribute(
       'href',
       'https://portfolio.andrijasinski.eu/tags/sports-portfolio/',

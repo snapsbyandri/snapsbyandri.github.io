@@ -50,6 +50,12 @@ const openGraphLocales = { et: 'et_EE', en: 'en_US', ru: 'ru_RU' };
     <meta property="og:image:alt" content={preview.imageAlt ?? hero.alt[locale]} />
     <meta name="twitter:card" content="summary_large_image" />
     <StructuredData t={t} />
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="9b128e07-1b4a-4632-9179-5eadf039293c"
+      data-domains="andrijasinski.eu"></script>
     <Font cssVariable="--font-serif" preload={[{ weight: 500, style: 'normal', subset }]} />
     <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal', subset }]} />
   </head>

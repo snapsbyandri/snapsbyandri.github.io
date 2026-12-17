@@ -25,6 +25,10 @@ Before the first `npm test`, run `npx playwright install chromium`.
 - `src/images/`: photos, 2000 px on the long side.
 - `src/content/albums/`: one folder per album. [HOW-TO-ADD-ALBUM.md](HOW-TO-ADD-ALBUM.md) explains how to add one.
 
+## Analytics
+
+[Umami Cloud](https://cloud.umami.is) counts visits and clicks on the email (`email`) and Instagram (`instagram`) links, without cookies. The script is in `src/layouts/Layout.astro` and counts only on andrijasinski.eu, so local runs are left out.
+
 ## Deploy
 
 A push to `main` tests, builds and publishes the site to https://andrijasinski.eu. The repository owner has to enable this once: Settings → Pages → Source → GitHub Actions.
