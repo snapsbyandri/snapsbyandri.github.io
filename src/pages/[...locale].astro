@@ -6,6 +6,7 @@ import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Service from '../components/Service.astro';
+import { getAlbums } from '../data/albums';
 import { acts } from '../data/gallery';
 import { defaultLocale, locales, type Locale } from '../i18n/locales';
 import { homePath } from '../i18n/paths';
@@ -25,6 +26,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getStrings(locale);
+const media = (await getAlbums()).flatMap((album) => album.media);
 ---
 
 <Layout
@@ -40,7 +42,7 @@ const t = getStrings(locale);
     <Intro t={t} />
     {acts.map((act) => <Act act={act} locale={locale} t={t} />)}
     <Service t={t} />
-    <Contact t={t} />
+    <Contact locale={locale} t={t} media={media} />
   </main>
   <Footer t={t} />
   <Lightbox t={t} />

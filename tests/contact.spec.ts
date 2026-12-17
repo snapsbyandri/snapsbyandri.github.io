@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { pages } from './pages';
+import { albumPages, albums, pages } from './pages';
 
 const portfolioLabels = { et: 'kogu portfoolio', en: 'full portfolio', ru: 'всё портфолио' };
 
@@ -12,6 +12,22 @@ for (const { locale, path, t } of pages) {
     expect(await contact.locator('h2').innerHTML()).toBe(t.contact_title_html);
     await expect(contact.getByText(t.contact_offer)).toBeVisible();
     await expect(contact.getByText(t.contact_credits)).toBeVisible();
+
+    const albumsPath = albumPages.find((other) => other.locale === locale)!.path;
+    const credited = albums.filter(({ title }) => t.contact_credits.includes(title));
+    for (const { slug, title } of credited) {
+      await expect(contact.getByRole('link', { name: title, exact: true })).toHaveAttribute(
+        'href',
+        `${albumsPath}${slug}/`,
+      );
+    }
+    const articles = albums.flatMap(({ media }) => media);
+    for (const outlet of new Set(articles.map((article) => article.outlet))) {
+      const link = contact.getByRole('link', { name: `${outlet} ↗`, exact: true });
+      await expect(link).toHaveAttribute('href', articles.find((article) => article.outlet === outlet)!.url);
+      await expect(link).toHaveAttribute('target', '_blank');
+    }
+
     await expect(contact.getByRole('link', { name: 'andri.jasinski@gmail.com' })).toHaveAttribute(
       'href',
       'mailto:andri.jasinski@gmail.com',
